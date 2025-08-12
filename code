@@ -1,0 +1,950 @@
+Day  1
+
+int a=4;
+int b=6;
+int c=0;
+void main()
+{ 
+  c=a+b;
+    
+  print("the sum of $a and $b is $c");
+}
+
+the sum of 4 and 6 is 10
+
+
+
+//srt1="whatzz"
+//str2 ="up?"
+//srts="";  
+void main (){
+String str1 ="whatzz ";
+String str2 ="up?";
+  
+String srtr = str1+str2;
+
+
+print(srtr);
+  
+  }
+
+whatzz up?
+
+
+
+void main (){
+String firstname ="lol ";
+String lastname ="m";
+  
+String fullname = firstname+lastname ;
+
+
+print(fullname);
+  
+  }
+lol m
+
+
+void main (){
+List<int> marks =[2,4,5,6,7];
+print(marks);
+
+
+//print("second element ${marks[1]}");
+  
+marks.add(19);
+print("after adding 19  $marks");
+  }
+
+[2, 4, 5, 6, 7]
+after adding 19  [2, 4, 5, 6, 7, 19]
+
+
+
+
+
+
+
+
+
+void main(){
+  
+  Map<String, String> capitals = {
+    'USA': 'Washington , D.C','France':'Paris','Japan': 'Tokyo',
+    
+  };
+  
+  
+ print("Country-capital Map : $capitals");
+  
+ print("Capital of USA : ${capitals['USA']}");
+  
+ capitals['Germany'] = 'Berlin';
+  
+ print("after adding germany : $capitals");
+  
+ print("Country-Capital Pairs :");
+ for (var country in capitals.keys){
+   var capital = capitals[country];
+   
+   print ("the capital of $country is $capital");
+    
+  }
+  
+  capitals.remove('France');
+  print("after removing France : $capitals");
+    
+    bool hasJapan = capitals.containskey('Japan');
+  print("does the map have japan asa key? $hasJapan");
+}
+
+
+
+void main(){
+  
+int a =5;
+int b=2;
+
+
+int add=a+b;
+int mul=a*b;
+int sub=a-b;
+  
+  
+  print("addition $add");
+  print("multipilation $mul");
+  print("substraction $sub");
+}
+
+addition 7
+multipilation 10
+substraction 3
+
+
+void main(){
+  
+  for(int i=1;i<=5;i++){
+    if (i==3){
+      
+      continue;
+      
+    }
+    
+    print("iteration $i");
+  }
+}
+iteration 1
+iteration 2
+iteration 4
+iteration 5
+
+
+
+
+
+import 'dart:math';
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Assignment',
+      home: AssignmentPage(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+
+class AssignmentPage extends StatefulWidget {
+  @override
+  _AssignmentPageState createState() => _AssignmentPageState();
+}
+
+
+class _AssignmentPageState extends State<AssignmentPage> {
+  String password = '';
+  String numberInput = '';
+  int evenSum = 0;
+
+
+  // Book attributes
+  final book = Book("The Dart Guide", "Jane Smith", 29.99);
+
+
+  // Generate random password
+  void generatePassword() {
+    const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#\$%^&*()';
+    Random rand = Random();
+    String pass = List.generate(10, (index) => chars[rand.nextInt(chars.length)]).join();
+    setState(() {
+      password = pass;
+    });
+  }
+
+
+  // Sum even numbers
+  void calculateEvenSum() {
+    List<String> parts = numberInput.split(',');
+    List<int> numbers = parts.map((e) => int.tryParse(e.trim()) ?? 0).toList();
+
+
+    int sum = 0;
+    numbers.forEach((num) {
+      if (num % 2 == 0) sum += num;
+    });
+
+
+    setState(() {
+      evenSum = sum;
+    });
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Flutter Assignment')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("1. Generate Random Password", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: generatePassword,
+                child: Text('Generate Password'),
+              ),
+              SizedBox(height: 10),
+              Text('Password: $password', style: TextStyle(fontSize: 16)),
+              Divider(),
+
+
+              Text("2. Sum of Even Numbers", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              SizedBox(height: 10),
+              TextField(
+                decoration: InputDecoration(
+                  labelText: 'Enter numbers separated by commas (e.g. 1, 2, 3, 4)',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (value) => numberInput = value,
+              ),
+              SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: calculateEvenSum,
+                child: Text('Calculate Even Sum'),
+              ),
+              SizedBox(height: 10),
+              Text('Sum of Even Numbers: $evenSum', style: TextStyle(fontSize: 16)),
+              Divider(),
+
+
+              Text("3. Book Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              SizedBox(height: 10),
+              Text('Name: ${book.name}', style: TextStyle(fontSize: 16)),
+              Text('Author: ${book.author}', style: TextStyle(fontSize: 16)),
+              Text('Price: \$${book.price.toStringAsFixed(2)}', style: TextStyle(fontSize: 16)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+// Book class
+class Book {
+  String name;
+  String author;
+  double price;
+
+
+  Book(this.name, this.author, this.price);
+
+
+  void display() {
+    print("Name: $name");
+    print("Author: $author");
+    print("Price: \$${price.toStringAsFixed(2)}");
+  }
+}
+  
+
+import 'package:flutter/material.dart';
+void main()
+{
+  runApp(Myapplication());
+}
+class Myapplication extends StatelessWidget{
+  
+  @override
+Widget build(BuildContext context)   
+{   
+  return MaterialApp(
+    home: Scaffold(  
+    appBar: AppBar(  
+      title: const Text('First Flutter Application'),  
+    ), )) ;
+}
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApplication());
+}
+
+
+class MyApplication extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'First Flutter Application',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('First Flutter Application'),
+        ),
+        body: Center(
+          child: Text(
+            'This is the first app I have been building!!! Thanks!',
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 30.0,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+
+Day 2
+
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Drawer Example'),
+        ),
+        drawer: Drawer(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: <Widget>[
+              DrawerHeader(
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 18, 78, 128),
+                ),
+                child: Text(
+                  'Drawer Header',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: Icon(Icons.home),
+                title: Text('Home'),
+                onTap: () => Navigator.pop(context),
+              ),
+              ListTile(
+                leading: Icon(Icons.edit),
+                title: Text('edit'),
+                onTap: () => Navigator.pop(context),
+              ),
+              ListTile(
+                leading: Icon(Icons.settings),
+                title: Text('Settings'),
+                onTap: () => Navigator.pop(context),
+              ),
+            ],
+          ),
+        ),
+        body: Center(
+          child: Text('Drawer Example App'),
+        ),
+      ),
+    );
+  }
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Drawer Example'),
+        ),
+        drawer: Drawer(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: <Widget>[
+              DrawerHeader(
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 18, 78, 128),
+                ),
+                child: Text(
+                  'Drawer Header',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: Icon(Icons.home),
+                title: Text('Home'),
+                onTap: () => Navigator.pop(context),
+              ),
+              ListTile(
+                leading: Icon(Icons.edit),
+                title: Text('edit'),
+                onTap: () => Navigator.pop(context),
+              ),
+              ListTile(
+                leading: Icon(Icons.person),
+                title: Text('profile'),
+                onTap: () => Navigator.pop(context),
+              ),
+              ListTile(
+                leading: Icon(Icons.payment),
+                title: Text('payment'),
+                onTap: () => Navigator.pop(context),
+              ),
+              ListTile(
+                leading: Icon(Icons.settings),
+                title: Text('Settings'),
+                onTap: () => Navigator.pop(context),
+              ),
+            ],
+          ),
+        ),
+        body: Center(
+          child: Text('Drawer Example App'),
+        ),
+      ),
+    );
+  }
+}
+  
+//floating action button
+
+
+
+
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('FloatingActionButton Example'),
+        ),
+        body: Center(
+          child: Text('Press the button below!'),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            // Action to perform when the button is pressed
+            print('Button Pressed!');
+          },
+          child: Icon(Icons.add),
+          backgroundColor: const Color.fromARGB(255, 1, 12, 20),
+        ),
+      ),
+    );
+  }
+}
+  
+  
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('FloatingActionButton Example'),
+        ),
+        body: Center(
+          child: Text('Press the button below!'),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            // Action to perform when the button is pressed
+            print('Button Pressed!');
+          },
+          child: Icon(
+            Icons.share,
+            color: Colors.red,  // Change the color of the icon here
+          ),
+          backgroundColor: const Color.fromARGB(255, 1, 12, 20),
+        ),
+      ),
+    );
+  }
+}
+  
+
+
+
+
+
+
+
+
+
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Container Example'),
+        ),
+        body: Center(
+          child: Container(
+            padding: EdgeInsets.all(35),  
+    margin: EdgeInsets.all(20),  
+    alignment: Alignment.bottomRight,  
+    transform: Matrix4.rotationZ(0.1),
+            child: Text(
+              "Hello! I am in the container widget",
+              style: TextStyle(fontSize: 25),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Container Example'),
+        ),
+        body: Center(
+          child: Container(
+            padding: EdgeInsets.all(35),  // Padding inside the container
+            margin: EdgeInsets.all(20),  // Margin outside the container
+            alignment: Alignment.bottomRight,  // Align the text to the bottom right
+            transform: Matrix4.rotationZ(0.1),  // Rotate the container by 0.1 radians
+            height: 200,  // Set the height of the container
+            width: 300,   // Set the width of the container
+            color: Colors.blue,  // Set the background color of the container
+            child: Text(
+              "Hello! I am in the container widget",
+              style: TextStyle(fontSize: 25, color: Colors.white),  // Text style with white color
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() => runApp(MyApp());
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Constraints Example'),
+        ),
+        body: Center(
+          child: Container(
+            constraints: BoxConstraints(
+              minWidth: 100,
+              maxWidth: 200,
+              minHeight: 100,
+              maxHeight: 200,
+            ),
+            color: Colors.blue,
+            child: Center(
+              child: Text(
+                'Constrained Container',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Row Widget Example'),
+          backgroundColor: Colors.blue, // You can change the color of the app bar
+        ),
+        body: Center(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 100,
+                height: 100,
+                color: Colors.red,
+              ),
+              SizedBox(width: 20),
+              Container(
+                width: 100,
+                height: 100,
+                color: Colors.green,
+              ),
+              SizedBox(width: 20),
+              Container(
+                width: 100,
+                height: 100,
+                color: Colors.blue,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Dr. M.S. Ramaiah Profile',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: RamaiahProfilePage(),
+    );
+  }
+}
+
+
+class RamaiahProfilePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Dr. M.S. Ramaiah Profile'),
+      ),
+      body: Center(
+        child: Card(
+          elevation: 5,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  radius: 60,
+                  backgroundImage: NetworkImage(
+                    'https://msrmh.com/wp-content/uploads/2022/01/founder.jpg',
+                  ),
+                ),
+                SizedBox(height: 20),
+                Text(
+                  'Dr. M.S. Ramaiah',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'Founder of Ramaiah Group',
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.grey[600],
+                  ),
+                ),
+                SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Text(
+                    'Dr. M.S. Ramaiah was a visionary who established numerous educational institutions, including the M.S. Ramaiah Institute of Technology and M.S. Ramaiah Medical College, to provide quality education and healthcare.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey[700],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'TextButton Example',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: TextButtonExample(),
+    );
+  }
+}
+
+
+class TextButtonExample extends StatelessWidget {
+  void _onButtonClick() {
+    print('Button Clicked!');  // This prints to the terminal when the button is clicked
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('TextButton Example'),
+      ),
+      body: Center(
+        child: TextButton(
+          onPressed: _onButtonClick,
+          child: Text(
+            'Click Me',
+            style: TextStyle(color: Colors.blue),
+          ),
+        ),
+      ),
+    );
+  }
+}
+  
+  
+  
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Say My Name App',
+      home: NameDisplayScreen(),
+    );
+  }
+}
+
+
+class NameDisplayScreen extends StatefulWidget {
+  @override
+  _NameDisplayScreenState createState() => _NameDisplayScreenState();
+}
+
+
+class _NameDisplayScreenState extends State<NameDisplayScreen> {
+  String name = '';
+
+
+  void showName() {
+    setState(() {
+      name = 'Your Name'; // Replace with your actual name
+    });
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Say My Name App'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              name,
+              style: TextStyle(fontSize: 24),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: showName,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepPurple, // Button color
+                foregroundColor: Colors.white,      // Text color
+                padding: EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+                textStyle: TextStyle(fontSize: 20),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12), // Rounded corners
+                ),
+              ),
+              child: Text('Say My Name'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+import 'package:flutter/material.dart';
+
+
+void main() {
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Say My Name App',
+      home: NameDisplayScreen(),
+    );
+  }
+}
+
+
+class NameDisplayScreen extends StatefulWidget {
+  @override
+  _NameDisplayScreenState createState() => _NameDisplayScreenState();
+}
+
+
+class _NameDisplayScreenState extends State<NameDisplayScreen> {
+  String name = '';
+
+
+  void showName() {
+    setState(() {
+      name = 'Your Name'; // Replace 'Your Name' with your actual name
+    });
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Say My Name App'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              name,
+              style: TextStyle(fontSize: 24),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: showName,
+              child: Text('Say My Name'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
